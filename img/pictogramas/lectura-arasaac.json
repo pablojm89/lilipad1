@@ -1,0 +1,103 @@
+{
+  "fuente": "ARASAAC",
+  "autor": "Sergio Palao",
+  "propietario": "Gobierno de Aragón",
+  "licencia": "CC BY-NC-SA",
+  "pictogramas": [
+    {
+      "palabra": "pupa",
+      "id": 5484,
+      "archivo": "lectura-pupa.png",
+      "url": "https://static.arasaac.org/pictograms/5484/5484_500.png"
+    },
+    {
+      "palabra": "poni",
+      "id": 8324,
+      "archivo": "lectura-poni.png",
+      "url": "https://static.arasaac.org/pictograms/8324/8324_500.png"
+    },
+    {
+      "palabra": "pipi",
+      "id": 3429,
+      "archivo": "lectura-pipi.png",
+      "url": "https://static.arasaac.org/pictograms/3429/3429_500.png"
+    },
+    {
+      "palabra": "pepe",
+      "id": 2485,
+      "archivo": "lectura-pepe.png",
+      "url": "https://static.arasaac.org/pictograms/2485/2485_500.png"
+    },
+    {
+      "palabra": "polo",
+      "significado": "helado de palo",
+      "id": 3348,
+      "archivo": "polo-helado.png",
+      "url": "https://static.arasaac.org/pictograms/3348/3348_500.png"
+    },
+    {
+      "palabra": "luna",
+      "bloque": "L",
+      "id": 2933,
+      "archivo": "lectura-luna.png",
+      "url": "https://static.arasaac.org/pictograms/2933/2933_500.png"
+    },
+    {
+      "palabra": "lupa",
+      "bloque": "L",
+      "id": 9927,
+      "archivo": "lectura-lupa.png",
+      "url": "https://static.arasaac.org/pictograms/9927/9927_500.png"
+    },
+    {
+      "palabra": "lana",
+      "bloque": "L",
+      "id": 2948,
+      "archivo": "lectura-lana.png",
+      "url": "https://static.arasaac.org/pictograms/2948/2948_500.png"
+    },
+    {
+      "palabra": "lata",
+      "bloque": "L",
+      "id": 6544,
+      "archivo": "lectura-lata.png",
+      "url": "https://static.arasaac.org/pictograms/6544/6544_500.png"
+    },
+    {
+      "palabra": "lobo",
+      "bloque": "L",
+      "id": 5892,
+      "archivo": "lectura-lobo.png",
+      "url": "https://static.arasaac.org/pictograms/5892/5892_500.png"
+    },
+    {
+      "palabra": "loro",
+      "bloque": "L",
+      "id": 2934,
+      "archivo": "lectura-loro.png",
+      "url": "https://static.arasaac.org/pictograms/2934/2934_500.png"
+    },
+    {
+      "palabra": "lima",
+      "bloque": "L",
+      "id": 15453,
+      "archivo": "lectura-lima.png",
+      "url": "https://static.arasaac.org/pictograms/15453/15453_500.png",
+      "significado": "fruta cítrica"
+    },
+    {
+      "palabra": "león",
+      "bloque": "L",
+      "id": 25187,
+      "archivo": "lectura-leon.png",
+      "url": "https://static.arasaac.org/pictograms/25187/25187_500.png"
+    },
+    {
+      "palabra": "leche",
+      "bloque": "L",
+      "id": 2445,
+      "archivo": "lectura-leche.png",
+      "url": "https://static.arasaac.org/pictograms/2445/2445_500.png"
+    }
+  ]
+}

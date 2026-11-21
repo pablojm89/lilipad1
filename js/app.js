@@ -544,7 +544,7 @@ function totalAciertos() {
 }
 
 // ---- Copia de seguridad del progreso (exportar / importar) -----------------
-const CLAVES_GUARDADAS = ["ajustes", "progreso", "prog-sil", "stats"];
+const CLAVES_GUARDADAS = ["ajustes", "progreso", "prog-sil", "stats", "lectura-ajustes-v1", "lectura-progreso-v1"];
 function exportarDatos() {
   const data = { _app: "daniela-hablar", fecha: new Date().toISOString() };
   CLAVES_GUARDADAS.forEach((k) => { try { data[k] = JSON.parse(localStorage.getItem(k) || "null"); } catch {} });

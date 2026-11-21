@@ -118,3 +118,14 @@ hacer X" y se va directo al archivo correcto.
 **Cuándo merecería la pena partir `app.js` en varios archivos:** cuando pase de
 ~1.200–1.500 líneas o cuando un bloque (p. ej. el currículo silábico) crezca mucho
 y se toque a menudo por separado. Hoy todavía no.
+
+## Juego con palabras (PT)
+
+- Inicio: tercera tarjeta en `index.html`.
+- Pantalla y ajustes: `lectura.html`.
+- Actividades, nueve palabras y progreso independiente: `js/lectura.js`.
+- Diseño táctil y letra ligada: `css/lectura.css`, `fonts/playwrite-es.ttf`.
+- Pictogramas ARASAAC: `img/pictogramas/lectura-*.png`; IDs y URLs en `img/pictogramas/lectura-arasaac.json`.
+- Recursos sin conexión: `sw.js`; copia de seguridad: `CLAVES_GUARDADAS` en `js/app.js`.
+
+- Bloques P/L/P+L: `PALABRAS`, `BLOQUES`, `selectorBloques` en `js/lectura.js`. La selección manual y el progreso usan las mismas claves de almacenamiento.

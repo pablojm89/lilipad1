@@ -1,10 +1,34 @@
 // Service worker mínimo: guarda los archivos para que la app funcione sin
 // internet una vez abierta la primera vez. Sube la versión al cambiar archivos.
-const CACHE = "daniela-hablar-v23";
+const CACHE = "daniela-hablar-v25";
 
 // Archivos básicos de la app (el "esqueleto"). Si alguno fallara, no rompe la
 // instalación: cada uno se cachea por separado.
 const NUCLEO = [
+  "img/pictogramas/lectura-luna.png",
+  "img/pictogramas/lectura-lupa.png",
+  "img/pictogramas/lectura-lana.png",
+  "img/pictogramas/lectura-lata.png",
+  "img/pictogramas/lectura-lobo.png",
+  "img/pictogramas/lectura-loro.png",
+  "img/pictogramas/lectura-lima.png",
+  "img/pictogramas/lectura-leon.png",
+  "img/pictogramas/lectura-leche.png",
+
+  "lectura.html",
+  "css/lectura.css",
+  "js/lectura.js",
+  "fonts/playwrite-es.ttf",
+  "img/pictogramas/papa.png",
+  "img/pictogramas/pelo.png",
+  "img/pictogramas/pie.png",
+  "img/pictogramas/polo-helado.png",
+  "img/pictogramas/pan.png",
+  "img/pictogramas/lectura-pepe.png",
+  "img/pictogramas/lectura-pupa.png",
+  "img/pictogramas/lectura-poni.png",
+  "img/pictogramas/lectura-pipi.png",
+
   "./",
   "index.html",
   "juego.html",

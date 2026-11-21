@@ -141,7 +141,7 @@ export const PALABRAS = [
   { palabra: "ZUMO",  tipo: "directa", silabas: 2, categoria: "comida",     pictograma: "zumo.png",  buscar: "zumo",         variantes: ["zumo", "jugo"] },
   { palabra: "QUESO", tipo: "directa", silabas: 2, categoria: "comida",     pictograma: "queso.png", buscar: "queso",        variantes: ["queso"] },
   { palabra: "HUEVO", tipo: "directa", silabas: 2, categoria: "comida",     pictograma: "huevo.png", buscar: "huevo",        variantes: ["huevo"] },
-  { palabra: "POLO",  tipo: "directa", silabas: 2, categoria: "comida",     pictograma: "polo.png",  buscar: "polo helado",  variantes: ["polo"] },
+  { palabra: "POLO",  tipo: "directa", silabas: 2, categoria: "comida",     pictograma: "polo-helado.png", arasaac: 3348, buscar: "polo",  variantes: ["polo"] },
   { palabra: "AGUA",  tipo: "inversa", silabas: 2, categoria: "comida",     pictograma: "agua.png",  buscar: "agua beber",   variantes: ["agua"] },
 
   // CUERPO
