@@ -10,6 +10,7 @@
 // ============================================================================
 
 import { PALABRAS } from "./datos.js";
+import { PALABRAS_LECTURA } from "./lectura-datos.js";
 import { Reconocedor, decirEnVozAlta } from "./reconocimiento.js";
 
 const $ = (s) => document.querySelector(s);
@@ -39,6 +40,8 @@ PALABRAS.forEach((p) => {
   LOCAL.set(norm(p.palabra), p.pictograma);
   (p.variantes || []).forEach((v) => { const k = norm(v); if (k && !LOCAL.has(k)) LOCAL.set(k, p.pictograma); });
 });
+
+PALABRAS_LECTURA.forEach(p => LOCAL.set(norm(p.texto), p.imagen));
 
 // Caché de búsquedas (durante la sesión) para no repetir llamadas
 const cache = new Map();
@@ -432,6 +435,32 @@ function dictar() {
 //  a vertical. Intenta ponerse a pantalla completa y en horizontal como YouTube.
 // ============================================================================
 const botonSalir = $("#dicta-salir");
+const botonGirar = $("#dicta-girar");
+function ajustarPictogramas() {
+  if (!presentando) return;
+  const cantidad = elResultado.querySelectorAll('.picto-celda').length;
+  let lado = 76;
+  for (let columnas = 1; columnas <= cantidad; columnas++) {
+    const filas = Math.ceil(cantidad / columnas);
+    const ancho = (elResultado.clientWidth - 8 - (columnas - 1) * 12) / columnas;
+    const alto = (elResultado.clientHeight - 8 - (filas - 1) * 12) / filas - 36;
+    lado = Math.max(lado, Math.min(ancho, alto, 280));
+  }
+  elResultado.style.setProperty('--picto-presentacion', `${Math.floor(lado)}px`);
+}
+new ResizeObserver(ajustarPictogramas).observe(elResultado);
+function ajustarGiro() {
+  const girada = document.body.classList.contains("giro-manual");
+  botonGirar.setAttribute("aria-pressed", String(girada));
+  botonGirar.textContent = girada ? "↻ Ver en vertical" : "↻ Girar tira";
+  botonGirar.hidden = window.matchMedia("(orientation: landscape)").matches;
+  ajustarPictogramas();
+}
+window.addEventListener("resize", ajustarGiro);
+botonGirar.addEventListener("click", () => {
+  document.body.classList.toggle("giro-manual");
+  ajustarGiro();
+});
 
 async function entrarPresentacion() {
   if (!elResultado.querySelector(".picto-celda")) {
@@ -441,17 +470,23 @@ async function entrarPresentacion() {
   presentando = true;
   cancelarPendiente();
   document.body.classList.add("presentando");
+  ajustarGiro();
   // A pantalla completa y en horizontal, si el navegador lo permite
   try { await document.documentElement.requestFullscreen(); } catch {}
+  if (!presentando) return;
   try { await screen.orientation.lock("landscape"); } catch {}
+  if (!presentando) { try { screen.orientation.unlock(); } catch {} return; }
+  // Si el sistema no ha girado, la tira sí puede hacerlo dentro de la página.
+  document.body.classList.toggle("giro-manual", window.matchMedia("(orientation: portrait)").matches);
+  ajustarGiro();
 }
 
 function salirPresentacion() {
   if (!presentando) return;
   presentando = false;
-  document.body.classList.remove("presentando");
+  document.body.classList.remove("presentando", "giro-manual");
   try { screen.orientation.unlock(); } catch {}
-  try { if (document.fullscreenElement) document.exitFullscreen(); } catch {}
+  try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch {}
 }
 
 // Si se sale de pantalla completa (botón atrás del móvil), volver a lo normal

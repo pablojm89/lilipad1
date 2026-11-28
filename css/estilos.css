@@ -129,7 +129,13 @@ body {
 .boton-inicio:active { transform: scale(0.9); }
 
 /* ════════════════════ PÁGINA DE INICIO (elegir función) ═════════════════ */
-body.pantalla-inicio { overflow-y: auto; }
+/* El documento debe crecer: un flex de altura fija recortaba la última tarjeta. */
+html:has(body.pantalla-inicio), html:has(body.lectura) {
+  height: auto;
+  min-height: 100%;
+  overflow-y: auto;
+}
+body.pantalla-inicio { display: block; height: auto; min-height: 100dvh; overflow: visible; }
 .inicio {
   flex: 1 1 auto;
   display: flex;
@@ -139,7 +145,7 @@ body.pantalla-inicio { overflow-y: auto; }
   text-align: center;
   gap: 8px;
   padding: 24px 20px 32px;
-  min-height: 0;
+  min-height: 100dvh;
 }
 .inicio-titulo {
   font-size: clamp(1.8rem, 7vw, 2.8rem);
@@ -443,48 +449,29 @@ body.ocultar-texto .picto-txt { display: none; }
   overflow-y: auto;
 }
 
-/* ── Modo PRESENTACIÓN: móvil en horizontal = frase a pantalla completa ──── */
-@media (orientation: landscape) and (max-height: 600px) {
-  .pantalla-dicta .cabecera,
-  .pantalla-dicta .dicta-entrada,
-  .pantalla-dicta .dicta-acciones,
-  .pantalla-dicta #dicta-aviso { display: none; }
-  .pantalla-dicta .dicta { padding: 6px; }
-  .pantalla-dicta .dicta-resultado {
-    background: transparent;
-    box-shadow: none;
-    align-items: center;
-    align-content: center;
-    justify-content: center;
-    gap: clamp(8px, 2vw, 26px);
-    padding: 4px;
-  }
-  .pantalla-dicta .picto-celda { width: clamp(110px, 30vh, 320px); }
-  .pantalla-dicta .picto-txt    { font-size: clamp(1.1rem, 5vh, 2rem); }
-  .pantalla-dicta .picto-letras { font-size: clamp(1.6rem, 8vh, 3rem); }
-}
-
 /* ── Modo MOSTRAR (botón 🧒): frase grande y edición bloqueada ──────────── */
 .pantalla-dicta.presentando .cabecera,
 .pantalla-dicta.presentando .dicta-entrada,
 .pantalla-dicta.presentando .dicta-acciones,
 .pantalla-dicta.presentando #dicta-aviso { display: none; }
-.pantalla-dicta.presentando .dicta { padding: 6px; }
+.pantalla-dicta.presentando .dicta { padding: 76px 12px 12px; }
 .pantalla-dicta.presentando .dicta-resultado {
   background: transparent;
   box-shadow: none;
   align-items: center;
-  align-content: center;
+  align-content: flex-start;
   justify-content: center;
-  gap: clamp(10px, 3vmin, 30px);
+  gap: 12px;
   padding: 4px;
 }
 .pantalla-dicta.presentando .picto-celda {
-  width: clamp(120px, 30vmin, 340px);
+  width: var(--picto-presentacion, 120px);
   cursor: default;                 /* en modo Mostrar no se arrastra */
+  touch-action: pan-x pan-y;
+  flex-shrink: 0;
 }
-.pantalla-dicta.presentando .picto-txt    { font-size: clamp(1.1rem, 5vmin, 2.2rem); }
-.pantalla-dicta.presentando .picto-letras { font-size: clamp(1.6rem, 8vmin, 3.2rem); }
+.pantalla-dicta.presentando .picto-txt { font-size: clamp(.85rem, 3vmin, 1.4rem); line-height: 1.25; max-width: 100%; overflow-wrap: anywhere; }
+.pantalla-dicta.presentando .picto-letras { font-size: clamp(1.4rem, 5vmin, 2.5rem); }
 
 /* Botón "Listo" para salir del modo Mostrar */
 .dicta-salir {
@@ -506,6 +493,24 @@ body.ocultar-texto .picto-txt { display: none; }
 }
 .dicta-salir:active { transform: scale(0.95); }
 .pantalla-dicta.presentando .dicta-salir { display: block; }
+.pantalla-dicta.presentando .dicta-salir[hidden] { display: none; }
+.dicta-girar { right: auto; left: max(12px, env(safe-area-inset-left)); background: var(--blue); }
+/* Alternativa a orientation.lock, que Safari/iPhone no ofrece.
+   Solo gira en vertical; al girar físicamente el móvil vuelve al flujo normal. */
+@media (orientation: portrait) {
+  body.pantalla-dicta.presentando.giro-manual {
+    position: fixed;
+    top: 50%; left: 50%;
+    width: 100dvh; height: 100dvw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+@font-face {
+  font-family: LecturaLigada;
+  src: url('../fonts/playwrite-es.ttf') format('truetype');
+  font-display: swap;
+}
+.palabra.letra-ligada, .letra-ligada { font-family: LecturaLigada, cursive; font-weight: 400; letter-spacing: 0; line-height: 2; }
 
 .estrellas {
   font-size: clamp(1.5rem, 5vw, 2rem);
@@ -1250,6 +1255,7 @@ body.ocultar-texto .picto-txt { display: none; }
   font-size: clamp(5rem, 28vw, 10rem);
   letter-spacing: 12px;
 }
+.modo-silabica .tarjeta.solo-texto .palabra.letra-ligada { letter-spacing: 0; }
 
 /* Bloque de progreso del currículo en el panel */
 .aviso-curriculo {

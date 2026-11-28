@@ -583,6 +583,8 @@ function mostrarPalabra() {
   // El pool de sílabas solo se ve en modo "Construir"
   if (elPool) elPool.hidden = ajustes.modo !== "construir";
 
+  elPalabra.classList.toggle("letra-ligada", !!p.esSilaba && ajustes.silabicaMinusculas);
+
   if (ajustes.modo === "construir") {
     mostrarConstruir(p);
     elEstado.textContent = "Toca las sílabas en orden 👇";
@@ -1106,7 +1108,7 @@ function construirPanel() {
     cSil.appendChild(chip({
       activo: !!ajustes.silabicaMinusculas,
       html: ajustes.silabicaMinusculas
-        ? "🔡 Minúsculas <small>ma me mi mo mu</small>"
+        ? "🔡 Minúsculas ligadas <small class='letra-ligada'>ma me mi mo mu</small>"
         : "🔠 Mayúsculas <small>MA ME MI MO MU</small>",
       onclick: () => { ajustes.silabicaMinusculas = !ajustes.silabicaMinusculas; guardarAjustes(); construirPanel(); mostrarPalabra(); },
     }));

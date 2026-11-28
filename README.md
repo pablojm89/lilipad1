@@ -5,7 +5,7 @@ palabras**. En pantalla aparece un **pictograma** + la palabra en **MAYÚSCULAS*
 ella la dice y, si lo hace bien, avanza con una celebración. Pensada para usarse
 en **móvil Android, iPhone y tablets**.
 
-> Estado actual: **~282 palabras** (1 a 5 sílabas) en **24 categorías** + **5 modos
+> Estado actual: **350 palabras** (1 a 5 sílabas) en **24 categorías** + **5 modos
 > de juego** (Lectura Global, Por campos, Por sonidos, **Lectura Silábica** con
 > currículo automático y **Construir la palabra** — tocar las sílabas en orden). Diseño "premium" con fuente propia (offline), voz de
 > calidad, sonidos y confeti de premio, estadísticas con racha y **copia de
@@ -125,9 +125,9 @@ bajo licencia **Creative Commons BY-NC-SA**.
 
 ## Juego con palabras (fichas PT)
 
-Tercer apartado del inicio, en `lectura.html`, con lógica en `js/lectura.js` y estilos en `css/lectura.css`. Incluye Lee y elige, Pon su nombre, Encuentra la pareja y Completa la palabra. Nueve palabras: papá, pelo, pie, pupa, Pepe, polo, pan, poni y pipí. Tandas de cinco ejercicios, selección táctil, dos o tres opciones y audio opcional.
+Tercer apartado del inicio, en `lectura.html`, con lógica en `js/lectura.js` y estilos en `css/lectura.css`. Incluye Lee y elige, Pon su nombre, Encuentra la pareja y Completa la palabra. 45 palabras con P y L, incluidas las 18 originales y 27 nuevas. Vocabulario y etapas en `js/lectura-datos.js`. Tandas de cinco ejercicios, selección táctil, dos o tres opciones y audio opcional.
 
-Los ajustes permiten seleccionar palabras (mínimo dos), mayúsculas, minúsculas o letra ligada, y modelo visible al completar. Las parejas muestran mayúscula frente a minúscula o ligada. El progreso propio se guarda en `lectura-progreso-v1`, y los ajustes en `lectura-ajustes-v1`; no se mezcla con el dominio por pronunciación. Ver modelo, escuchar o reintentar cuenta como ayuda; saltar cuenta como sin completar. Salir de una tanda no registra el ejercicio pendiente. Los ajustes vuelven al menú. Los ajustes y el progreso también se incluyen en la copia de seguridad del juego de hablar.
+Los ajustes permiten seleccionar palabras (mínimo dos), mayúsculas o minúsculas ligadas, y modelo visible al completar. Las parejas siempre muestran mayúscula frente a minúscula ligada. Los ajustes antiguos de minúsculas se migran a ligada. El progreso propio se guarda en `lectura-progreso-v1`, y los ajustes en `lectura-ajustes-v1`; no se mezcla con el dominio por pronunciación. Ver modelo, escuchar o reintentar cuenta como ayuda; saltar cuenta como sin completar. Salir de una tanda no registra el ejercicio pendiente. Los ajustes vuelven al menú. Los ajustes y el progreso también se incluyen en la copia de seguridad del juego de hablar.
 
 Las imágenes necesarias y Playwrite ES se guardan en la caché para el uso sin conexión; el audio depende de las voces disponibles en el dispositivo. La fuente se distribuye con su licencia OFL en `fonts/playwrite-es-OFL.txt`. Todos los pictogramas de este apartado proceden de ARASAAC. Los cuatro añadidos son: pupa/herida #5484, poni #8324, pipí #3429 y niño/Pepe #2485. Los PNG originales se guardan sin modificaciones; su procedencia está en `img/pictogramas/lectura-arasaac.json`. Pepe es el nombre del personaje de la actividad, no la etiqueta del catálogo.
 
@@ -136,5 +136,22 @@ Por indicación del usuario, usar siempre pictogramas de ARASAAC para las activi
 
 POLO representa el helado de palo: ARASAAC #3348 (`polo-helado.png`). Su ID está fijado en `js/datos.js` para evitar otras acepciones al descargar.
 
-### Bloque L
-Las mismas cuatro actividades incluyen luna, lupa, lana, lata, lobo, loro, lima (fruta), león y leche. El menú y los ajustes ofrecen Letra P, Letra L y P + L. En ajustes se puede personalizar la selección manteniendo un mínimo de dos palabras. Los bloques son conjuntos de vocabulario; algunas palabras contienen consonantes adicionales. La selección anterior y el progreso se conservan; los perfiles nuevos empiezan con P. La L se activa al tocar su botón, sin reiniciar resultados. Todos los pictogramas de L son originales ARASAAC comprobados visualmente, con IDs en `img/pictogramas/lectura-arasaac.json` y precarga en `sw.js`.
+### Vocabulario y secuencia P / L
+Las cuatro actividades comparten 45 palabras. La secuencia se elige manualmente, sin bloquear etapas:
+
+1. **P y vocales**: papá, pie, pupa, Pepe, pipí y pipa.
+2. **Añadimos L**: pelo, polo, lupa, pala, palo, pila, ala y ola. Solo P, L y vocales, sin «pl».
+3. **Otras letras**: 21 palabras cortas como pato, pera, piña, pino, luna, lana, lago o hilo.
+4. **Un poco más**: pepino, papaya, patata, pelota, paloma, paleta, papel, pulpo, maleta y molino.
+
+Los filtros **Con P**, **Con L**, **P + L en la misma palabra** y **Todas** permiten repasar fuera de la secuencia. P + L exige las dos letras, en sílabas distintas; ya no es la unión de los dos bloques. Se conservan los IDs, las selecciones personalizadas y el progreso anterior. Los perfiles nuevos comienzan por la etapa 1. Las palabras nuevas también se encuentran en Frases con dibujos y las 18 que faltaban se han añadido al juego de hablar.
+
+Todos los recursos añadidos son PNG originales de ARASAAC revisados visualmente. Su ID, URL y acepción cuando es ambigua están registrados en `img/pictogramas/lectura-arasaac.json` y se precargan en `sw.js`. Pipa es una semilla de girasol, pila es una batería, cola es el rabo de un animal, vela es de cera y paleta es la herramienta de albañilería.
+
+### Desplazamiento y presentación
+
+Inicio y Juego con palabras permiten desplazar el documento hasta el final. En Frases con dibujos, **Mostrar** intenta poner el móvil en horizontal. Cuando el navegador no permite girar la pantalla, gira la tira dentro de la página y ofrece **Ver en vertical / Girar tira**. Al girar físicamente el dispositivo, se adapta al nuevo espacio sin duplicar el giro. **Listo** devuelve al editor también en horizontal. El tamaño de los pictogramas se ajusta a la cantidad y al espacio disponible; las frases muy largas siguen teniendo desplazamiento, también al tocar un pictograma.
+
+### Comprobaciones
+
+`node scripts/comprobar-lectura.mjs` verifica la secuencia, los filtros, los IDs anteriores, las imágenes, su precarga y la migración de ajustes. Revisar en navegador a 390 × 667 y 667 × 390: desplazamiento hasta el último juego, parejas con letra ligada, Mostrar con ocho pictogramas, giro y regreso al editor. La rotación física y los permisos de pantalla completa deben comprobarse también en el móvil de uso habitual.

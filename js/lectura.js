@@ -1,21 +1,7 @@
 import { decirEnVozAlta } from './reconocimiento.js';
 
-const PALABRAS = [
-  ['papa', 'papá', 'papa.png'], ['pelo', 'pelo', 'pelo.png'],
-  ['pie', 'pie', 'pie.png'], ['pupa', 'pupa', 'lectura-pupa.png'],
-  ['pepe', 'Pepe', 'lectura-pepe.png'], ['polo', 'polo', 'polo-helado.png'],
-  ['pan', 'pan', 'pan.png'], ['poni', 'poni', 'lectura-poni.png'],
-  ['pipi', 'pipí', 'lectura-pipi.png'],
-  ['luna', 'luna', 'lectura-luna.png', 'L'],
-  ['lupa', 'lupa', 'lectura-lupa.png', 'L'],
-  ['lana', 'lana', 'lectura-lana.png', 'L'],
-  ['lata', 'lata', 'lectura-lata.png', 'L'],
-  ['lobo', 'lobo', 'lectura-lobo.png', 'L'],
-  ['loro', 'loro', 'lectura-loro.png', 'L'],
-  ['lima', 'lima', 'lectura-lima.png', 'L'],
-  ['leon', 'león', 'lectura-leon.png', 'L'],
-  ['leche', 'leche', 'lectura-leche.png', 'L'],
-].map(([id, texto, imagen, bloque = 'P']) => ({ id, texto, imagen, bloque }));
+import { PALABRAS_LECTURA as PALABRAS, ETAPAS, palabrasEtapa, palabrasBloque } from './lectura-datos.js';
+
 const MODOS = [
   { id: 'lee', nombre: 'Lee y elige', icono: '📖', descripcion: 'Lee la palabra y toca su dibujo.', consigna: 'Toca el dibujo que dice la palabra' },
   { id: 'nombre', nombre: 'Pon su nombre', icono: '🖼️', descripcion: 'Mira el dibujo y encuentra su nombre.', consigna: 'Toca el nombre del dibujo' },
@@ -27,28 +13,38 @@ const contenido = $('#contenido');
 function leer(clave) { try { const v = JSON.parse(localStorage.getItem(clave)); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch { return {}; } }
 const guardados = leer('lectura-ajustes-v1');
 const ids = Array.isArray(guardados.palabras) ? [...new Set(guardados.palabras.filter(id => PALABRAS.some(p => p.id === id)))] : [];
-const ajustes = { cantidad: guardados.cantidad === 3 ? 3 : 2, letra: ['mayuscula','minuscula','ligada'].includes(guardados.letra) ? guardados.letra : 'mayuscula', modelo: guardados.modelo !== false, palabras: ids.length >= 2 ? ids : PALABRAS.filter(p => p.bloque === 'P').map(p => p.id) };
+const ajustes = { cantidad: guardados.cantidad === 3 ? 3 : 2, letra: ['minuscula','ligada'].includes(guardados.letra) ? 'ligada' : 'mayuscula', modelo: guardados.modelo !== false, palabras: ids.length >= 2 ? ids : palabrasEtapa(1) };
 const progreso = leer('lectura-progreso-v1');
 function guardar(clave, valor) { try { localStorage.setItem(clave, JSON.stringify(valor)); } catch { $('#aviso-guardado').textContent = 'Puedes seguir jugando, pero este navegador no permite guardar el progreso.'; } }
 function mezclar(lista) { const a = [...lista]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
 function boton(texto, accion, clase = 'boton') { const b = document.createElement('button'); b.type = 'button'; b.className = clase; b.textContent = texto; b.addEventListener('click', accion); return b; }
 function nodo(tipo, clase, texto) { const n = document.createElement(tipo); if (clase) n.className = clase; if (texto) n.textContent = texto; return n; }
 function imagen(p) { const img = document.createElement('img'); img.className = 'dibujo'; img.src = `img/pictogramas/${p.imagen}`; img.alt = p.texto; img.draggable = false; return img; }
-function texto(p, letra = ajustes.letra) { return letra === 'mayuscula' ? p.texto.toLocaleUpperCase('es') : p.texto; }
+function texto(p, letra = ajustes.letra) { return letra === 'mayuscula' ? p.texto.toLocaleUpperCase('es') : p.texto.toLocaleLowerCase('es'); }
 function palabra(p, letra = ajustes.letra) { return nodo('span', `palabra ${letra === 'ligada' ? 'ligada' : ''}`, texto(p, letra)); }
 function cancelarVoz() { window.speechSynthesis?.cancel(); }
 let ronda = null;
 function titulo(texto) { const h = nodo('h1', '', texto); h.tabIndex = -1; contenido.append(h); h.focus(); }
 
-// Los bloques son conjuntos de vocabulario, no filtros por letras contenidas.
-// Se conservan los IDs y el progreso de las palabras de las fichas originales.
+// Los filtros de letras y las etapas comparten los mismos IDs y progreso.
 const BLOQUES = [
-  { id: 'P', nombre: 'Letra P' },
-  { id: 'L', nombre: 'Letra L' },
-  { id: 'PL', nombre: 'P + L' },
+  { id: 'P', nombre: 'Con P' },
+  { id: 'L', nombre: 'Con L' },
+  { id: 'PL', nombre: 'P + L en la misma palabra' },
+  { id: 'todas', nombre: 'Todas' },
 ];
-function palabrasBloque(bloque) {
-  return PALABRAS.filter(p => bloque === 'PL' || p.bloque === bloque).map(p => p.id);
+function selectorEtapas(ids, elegirEtapa) {
+  const contenedor = nodo('div', 'controles etapas');
+  contenedor.setAttribute('role', 'group');
+  contenedor.setAttribute('aria-label', 'Secuencia de aprendizaje');
+  ETAPAS.forEach(e => {
+    const grupo = palabrasEtapa(e.id);
+    const activo = grupo.length === ids.length && grupo.every(id => ids.includes(id));
+    const b = boton(e.nombre, () => elegirEtapa(e.id), `boton ${activo ? 'principal' : ''}`);
+    b.setAttribute('aria-pressed', String(activo));
+    contenedor.append(b);
+  });
+  return contenedor;
 }
 function bloqueSeleccionado(ids) {
   return BLOQUES.find(b => {
@@ -72,13 +68,22 @@ function selectorBloques(ids, elegirBloque) {
 function menu() {
   cancelarVoz(); ronda = null; contenido.replaceChildren(); titulo('Jugamos con palabras');
   contenido.append(nodo('p', 'intro', 'Elige un juego · 5 pequeños retos, a tu ritmo'));
+  contenido.append(nodo('h2', '', 'Paso a paso'));
+  contenido.append(nodo('p', 'intro', 'Empieza con P y vocales; después añade L, otras letras y palabras más largas. Elige cuándo avanzar.'));
+  contenido.append(selectorEtapas(ajustes.palabras, etapa => {
+    ajustes.palabras = palabrasEtapa(etapa);
+    guardar('lectura-ajustes-v1', ajustes);
+    menu();
+  }));
+  contenido.append(nodo('p', 'intro', 'También puedes repasar por letras. P + L combina ambas en sílabas distintas, sin «pl».'));
   contenido.append(selectorBloques(ajustes.palabras, bloque => {
     ajustes.palabras = palabrasBloque(bloque);
     guardar('lectura-ajustes-v1', ajustes);
     menu();
   }));
+  const etapa = ETAPAS.find(e => { const grupo = palabrasEtapa(e.id); return grupo.length === ajustes.palabras.length && grupo.every(id => ajustes.palabras.includes(id)); });
   const bloque = BLOQUES.find(b => b.id === bloqueSeleccionado(ajustes.palabras));
-  contenido.append(nodo('p', 'intro', `${bloque ? bloque.nombre : 'Selección personalizada'} · ${ajustes.palabras.length} palabras`));
+  contenido.append(nodo('p', 'intro', `${etapa ? etapa.nombre : bloque ? bloque.nombre : 'Selección personalizada'} · ${ajustes.palabras.length} palabras`));
   const juegos = nodo('div', 'juegos');
   MODOS.forEach(m => { const b = boton('', () => iniciar(m.id), 'juego'); b.append(nodo('div','icono',m.icono),nodo('strong','',m.nombre),nodo('span','',m.descripcion)); juegos.append(b); });
   contenido.append(juegos, nodo('p','intro', 'Palabras para practicar, a tu ritmo.'));
@@ -147,7 +152,7 @@ function elegir() {
       else { r.asistida = true; b.disabled = true; b.classList.add('descartada'); mensaje('Vamos a mirar otra opción. Puedes pedir ayuda.'); }
     }, 'opcion');
     if (r.modo === 'lee') b.append(imagen(p));
-    else { const letra = r.modo === 'pareja' ? (ajustes.letra === 'ligada' ? 'ligada' : 'minuscula') : ajustes.letra; b.textContent = texto(p,letra); if(letra === 'ligada') b.classList.add('ligada'); }
+    else { const letra = r.modo === 'pareja' ? 'ligada' : ajustes.letra; b.textContent = texto(p,letra); if(letra === 'ligada') b.classList.add('ligada'); }
     caja.append(b);
   }); contenido.append(caja);
 }
@@ -187,7 +192,11 @@ function abrirAjustes() {
   const presets = $('#bloques-ajustes');
   function actualizarBloquesAjustes() {
     const seleccionadas = [...lista.querySelectorAll('input:checked')].map(n => n.value);
-    presets.replaceChildren(selectorBloques(seleccionadas, bloque => {
+    presets.replaceChildren(selectorEtapas(seleccionadas, etapa => {
+      const seleccion = palabrasEtapa(etapa);
+      lista.querySelectorAll('input').forEach(input => { input.checked = seleccion.includes(input.value); });
+      actualizarBloquesAjustes();
+    }), selectorBloques(seleccionadas, bloque => {
       const seleccion = palabrasBloque(bloque);
       lista.querySelectorAll('input').forEach(input => { input.checked = seleccion.includes(input.value); });
       actualizarBloquesAjustes();

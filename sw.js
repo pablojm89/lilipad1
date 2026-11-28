@@ -1,10 +1,39 @@
 // Service worker mínimo: guarda los archivos para que la app funcione sin
 // internet una vez abierta la primera vez. Sube la versión al cambiar archivos.
-const CACHE = "daniela-hablar-v25";
+const CACHE = "daniela-hablar-v26";
 
 // Archivos básicos de la app (el "esqueleto"). Si alguno fallara, no rompe la
 // instalación: cada uno se cachea por separado.
 const NUCLEO = [
+  "js/lectura-datos.js",
+  "img/pictogramas/lectura-pipa.png",
+  "img/pictogramas/lectura-pala.png",
+  "img/pictogramas/lectura-palo.png",
+  "img/pictogramas/lectura-pila.png",
+  "img/pictogramas/lectura-pato.png",
+  "img/pictogramas/lectura-pera.png",
+  "img/pictogramas/lectura-pina.png",
+  "img/pictogramas/lectura-pino.png",
+  "img/pictogramas/lectura-puma.png",
+  "img/pictogramas/lectura-pepino.png",
+  "img/pictogramas/lectura-papaya.png",
+  "img/pictogramas/lectura-patata.png",
+  "img/pictogramas/lectura-pelota.png",
+  "img/pictogramas/lectura-paloma.png",
+  "img/pictogramas/lectura-paleta.png",
+  "img/pictogramas/lectura-papel.png",
+  "img/pictogramas/lectura-pulpo.png",
+  "img/pictogramas/lectura-ala.png",
+  "img/pictogramas/lectura-ola.png",
+  "img/pictogramas/lectura-hilo.png",
+  "img/pictogramas/lectura-cola.png",
+  "img/pictogramas/lectura-vela.png",
+  "img/pictogramas/lectura-lazo.png",
+  "img/pictogramas/lectura-lago.png",
+  "img/pictogramas/lectura-limon.png",
+  "img/pictogramas/lectura-maleta.png",
+  "img/pictogramas/lectura-molino.png",
+
   "img/pictogramas/lectura-luna.png",
   "img/pictogramas/lectura-lupa.png",
   "img/pictogramas/lectura-lana.png",

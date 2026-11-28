@@ -540,6 +540,26 @@ export const PALABRAS = [
   { palabra: "VESTIR",   tipo: "inversa", silabas: 2, categoria: "verbos", pictograma: "vestir.png",   buscar: "vestir", arasaac: 6627, variantes: ["vestir", "vestirse"] },
   { palabra: "ESPERAR",  tipo: "inversa", silabas: 3, categoria: "verbos", pictograma: "esperar.png",  buscar: "esperar",  variantes: ["esperar", "espera"] },
   { palabra: "TERMINAR", tipo: "inversa", silabas: 3, categoria: "verbos", pictograma: "terminar.png", buscar: "terminar", arasaac: 32814, variantes: ["terminar", "acabar"] },
+
+  // Ampliación P y L: mismos pictogramas oficiales que las actividades de lectura.
+  {"palabra": "PIPA", "tipo": "directa", "silabas": 2, "categoria": "comida", "pictograma": "lectura-pipa.png", "buscar": "pipa", "arasaac": 8321, "variantes": ["pipa"]},
+  {"palabra": "PALA", "tipo": "directa", "silabas": 2, "categoria": "objetos", "pictograma": "lectura-pala.png", "buscar": "pala", "arasaac": 2867, "variantes": ["pala"]},
+  {"palabra": "PALO", "tipo": "directa", "silabas": 2, "categoria": "naturaleza", "pictograma": "lectura-palo.png", "buscar": "palo", "arasaac": 11322, "variantes": ["palo"]},
+  {"palabra": "PILA", "tipo": "directa", "silabas": 2, "categoria": "objetos", "pictograma": "lectura-pila.png", "buscar": "pila", "arasaac": 8320, "variantes": ["pila"]},
+  {"palabra": "PINO", "tipo": "directa", "silabas": 2, "categoria": "naturaleza", "pictograma": "lectura-pino.png", "buscar": "pino", "arasaac": 3216, "variantes": ["pino"]},
+  {"palabra": "PUMA", "tipo": "directa", "silabas": 2, "categoria": "animales", "pictograma": "lectura-puma.png", "buscar": "puma", "arasaac": 9068, "variantes": ["puma"]},
+  {"palabra": "PEPINO", "tipo": "directa", "silabas": 3, "categoria": "comida", "pictograma": "lectura-pepino.png", "buscar": "pepino", "arasaac": 2847, "variantes": ["pepino"]},
+  {"palabra": "PAPAYA", "tipo": "directa", "silabas": 3, "categoria": "comida", "pictograma": "lectura-papaya.png", "buscar": "papaya", "arasaac": 16829, "variantes": ["papaya"]},
+  {"palabra": "PALOMA", "tipo": "directa", "silabas": 3, "categoria": "animales", "pictograma": "lectura-paloma.png", "buscar": "paloma", "arasaac": 2493, "variantes": ["paloma"]},
+  {"palabra": "PALETA", "tipo": "directa", "silabas": 3, "categoria": "objetos", "pictograma": "lectura-paleta.png", "buscar": "paleta", "arasaac": 2866, "variantes": ["paleta"]},
+  {"palabra": "ALA", "tipo": "directa", "silabas": 2, "categoria": "animales", "pictograma": "lectura-ala.png", "buscar": "ala", "arasaac": 5368, "variantes": ["ala"]},
+  {"palabra": "OLA", "tipo": "directa", "silabas": 2, "categoria": "naturaleza", "pictograma": "lectura-ola.png", "buscar": "ola", "arasaac": 4706, "variantes": ["ola"]},
+  {"palabra": "HILO", "tipo": "directa", "silabas": 2, "categoria": "objetos", "pictograma": "lectura-hilo.png", "buscar": "hilo", "arasaac": 2978, "variantes": ["hilo"]},
+  {"palabra": "COLA", "tipo": "directa", "silabas": 2, "categoria": "animales", "pictograma": "lectura-cola.png", "buscar": "cola", "arasaac": 5967, "variantes": ["cola"]},
+  {"palabra": "LAZO", "tipo": "directa", "silabas": 2, "categoria": "ropa", "pictograma": "lectura-lazo.png", "buscar": "lazo", "arasaac": 2946, "variantes": ["lazo"]},
+  {"palabra": "LAGO", "tipo": "directa", "silabas": 2, "categoria": "naturaleza", "pictograma": "lectura-lago.png", "buscar": "lago", "arasaac": 6022, "variantes": ["lago"]},
+  {"palabra": "MALETA", "tipo": "directa", "silabas": 3, "categoria": "objetos", "pictograma": "lectura-maleta.png", "buscar": "maleta", "arasaac": 2931, "variantes": ["maleta"]},
+  {"palabra": "MOLINO", "tipo": "directa", "silabas": 3, "categoria": "lugares", "pictograma": "lectura-molino.png", "buscar": "molino", "arasaac": 13086, "variantes": ["molino"]},
 ];
 
 // Tipos de sílaba disponibles (para los botones del panel del adulto)

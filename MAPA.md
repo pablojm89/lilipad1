@@ -129,3 +129,12 @@ y se toque a menudo por separado. Hoy todavía no.
 - Recursos sin conexión: `sw.js`; copia de seguridad: `CLAVES_GUARDADAS` en `js/app.js`.
 
 - Bloques P/L/P+L: `PALABRAS`, `BLOQUES`, `selectorBloques` en `js/lectura.js`. La selección manual y el progreso usan las mismas claves de almacenamiento.
+
+### Lectura: vocabulario, etapas y letra ligada
+- `js/lectura-datos.js`: las 45 palabras, etapas y filtros de letras. Conservar IDs al ampliar.
+- `js/lectura.js`: las cuatro actividades y la migración de ajustes anteriores.
+- `css/lectura.css`: letra ligada sin espaciado adicional entre letras.
+- `img/pictogramas/lectura-arasaac.json`: IDs, URLs y créditos de los recursos oficiales.
+- `scripts/comprobar-lectura.mjs`: comprobaciones de datos, precarga y compatibilidad.
+- `css/estilos.css`: desplazamiento del inicio y giro alternativo de la tira.
+- `js/dictapicto.js`: presentación, giro y tamaño de pictogramas según espacio disponible.

@@ -98,6 +98,173 @@
       "id": 2445,
       "archivo": "lectura-leche.png",
       "url": "https://static.arasaac.org/pictograms/2445/2445_500.png"
+    },
+    {
+      "palabra": "pipa",
+      "id": 8321,
+      "archivo": "lectura-pipa.png",
+      "url": "https://static.arasaac.org/pictograms/8321/8321_500.png",
+      "significado": "semilla de girasol"
+    },
+    {
+      "palabra": "pala",
+      "id": 2867,
+      "archivo": "lectura-pala.png",
+      "url": "https://static.arasaac.org/pictograms/2867/2867_500.png"
+    },
+    {
+      "palabra": "palo",
+      "id": 11322,
+      "archivo": "lectura-palo.png",
+      "url": "https://static.arasaac.org/pictograms/11322/11322_500.png"
+    },
+    {
+      "palabra": "pila",
+      "id": 8320,
+      "archivo": "lectura-pila.png",
+      "url": "https://static.arasaac.org/pictograms/8320/8320_500.png",
+      "significado": "batería eléctrica"
+    },
+    {
+      "palabra": "pato",
+      "id": 2563,
+      "archivo": "lectura-pato.png",
+      "url": "https://static.arasaac.org/pictograms/2563/2563_500.png"
+    },
+    {
+      "palabra": "pera",
+      "id": 2561,
+      "archivo": "lectura-pera.png",
+      "url": "https://static.arasaac.org/pictograms/2561/2561_500.png"
+    },
+    {
+      "palabra": "piña",
+      "id": 2525,
+      "archivo": "lectura-pina.png",
+      "url": "https://static.arasaac.org/pictograms/2525/2525_500.png"
+    },
+    {
+      "palabra": "pino",
+      "id": 3216,
+      "archivo": "lectura-pino.png",
+      "url": "https://static.arasaac.org/pictograms/3216/3216_500.png"
+    },
+    {
+      "palabra": "puma",
+      "id": 9068,
+      "archivo": "lectura-puma.png",
+      "url": "https://static.arasaac.org/pictograms/9068/9068_500.png"
+    },
+    {
+      "palabra": "pepino",
+      "id": 2847,
+      "archivo": "lectura-pepino.png",
+      "url": "https://static.arasaac.org/pictograms/2847/2847_500.png"
+    },
+    {
+      "palabra": "papaya",
+      "id": 16829,
+      "archivo": "lectura-papaya.png",
+      "url": "https://static.arasaac.org/pictograms/16829/16829_500.png"
+    },
+    {
+      "palabra": "patata",
+      "id": 2503,
+      "archivo": "lectura-patata.png",
+      "url": "https://static.arasaac.org/pictograms/2503/2503_500.png"
+    },
+    {
+      "palabra": "pelota",
+      "id": 3241,
+      "archivo": "lectura-pelota.png",
+      "url": "https://static.arasaac.org/pictograms/3241/3241_500.png"
+    },
+    {
+      "palabra": "paloma",
+      "id": 2493,
+      "archivo": "lectura-paloma.png",
+      "url": "https://static.arasaac.org/pictograms/2493/2493_500.png"
+    },
+    {
+      "palabra": "paleta",
+      "id": 2866,
+      "archivo": "lectura-paleta.png",
+      "url": "https://static.arasaac.org/pictograms/2866/2866_500.png",
+      "significado": "herramienta de albañilería"
+    },
+    {
+      "palabra": "papel",
+      "id": 8349,
+      "archivo": "lectura-papel.png",
+      "url": "https://static.arasaac.org/pictograms/8349/8349_500.png"
+    },
+    {
+      "palabra": "pulpo",
+      "id": 3379,
+      "archivo": "lectura-pulpo.png",
+      "url": "https://static.arasaac.org/pictograms/3379/3379_500.png"
+    },
+    {
+      "palabra": "ala",
+      "id": 5368,
+      "archivo": "lectura-ala.png",
+      "url": "https://static.arasaac.org/pictograms/5368/5368_500.png"
+    },
+    {
+      "palabra": "ola",
+      "id": 4706,
+      "archivo": "lectura-ola.png",
+      "url": "https://static.arasaac.org/pictograms/4706/4706_500.png"
+    },
+    {
+      "palabra": "hilo",
+      "id": 2978,
+      "archivo": "lectura-hilo.png",
+      "url": "https://static.arasaac.org/pictograms/2978/2978_500.png"
+    },
+    {
+      "palabra": "cola",
+      "id": 5967,
+      "archivo": "lectura-cola.png",
+      "url": "https://static.arasaac.org/pictograms/5967/5967_500.png",
+      "significado": "rabo de un animal"
+    },
+    {
+      "palabra": "vela",
+      "id": 6242,
+      "archivo": "lectura-vela.png",
+      "url": "https://static.arasaac.org/pictograms/6242/6242_500.png",
+      "significado": "vela de cera"
+    },
+    {
+      "palabra": "lazo",
+      "id": 2946,
+      "archivo": "lectura-lazo.png",
+      "url": "https://static.arasaac.org/pictograms/2946/2946_500.png"
+    },
+    {
+      "palabra": "lago",
+      "id": 6022,
+      "archivo": "lectura-lago.png",
+      "url": "https://static.arasaac.org/pictograms/6022/6022_500.png"
+    },
+    {
+      "palabra": "limón",
+      "id": 3022,
+      "archivo": "lectura-limon.png",
+      "url": "https://static.arasaac.org/pictograms/3022/3022_500.png"
+    },
+    {
+      "palabra": "maleta",
+      "id": 2931,
+      "archivo": "lectura-maleta.png",
+      "url": "https://static.arasaac.org/pictograms/2931/2931_500.png"
+    },
+    {
+      "palabra": "molino",
+      "id": 13086,
+      "archivo": "lectura-molino.png",
+      "url": "https://static.arasaac.org/pictograms/13086/13086_500.png"
     }
   ]
 }
