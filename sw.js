@@ -1,10 +1,12 @@
 // Service worker mínimo: guarda los archivos para que la app funcione sin
 // internet una vez abierta la primera vez. Sube la versión al cambiar archivos.
-const CACHE = "daniela-hablar-v26";
+const CACHE = "daniela-hablar-v27";
 
 // Archivos básicos de la app (el "esqueleto"). Si alguno fallara, no rompe la
 // instalación: cada uno se cachea por separado.
 const NUCLEO = [
+  "css/estilos.css?v=27",
+  "css/lectura.css?v=27",
   "js/lectura-datos.js",
   "img/pictogramas/lectura-pipa.png",
   "img/pictogramas/lectura-pala.png",

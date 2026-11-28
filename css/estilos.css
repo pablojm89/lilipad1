@@ -130,10 +130,11 @@ body {
 
 /* ════════════════════ PÁGINA DE INICIO (elegir función) ═════════════════ */
 /* El documento debe crecer: un flex de altura fija recortaba la última tarjeta. */
-html:has(body.pantalla-inicio), html:has(body.lectura) {
+html.pagina-desplazable {
   height: auto;
   min-height: 100%;
   overflow-y: auto;
+  overscroll-behavior-y: auto;
 }
 body.pantalla-inicio { display: block; height: auto; min-height: 100dvh; overflow: visible; }
 .inicio {
